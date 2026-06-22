@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Choisir un média</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #fafafa; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .breadcrumb { font-size: 13px; color: #555; }
+        .breadcrumb a { color: #0073aa; text-decoration: none; cursor: pointer; }
+        .upload-btn { background: #0073aa; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+        .upload-btn:hover { background: #005f8d; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+        .item { border: 2px solid transparent; border-radius: 6px; padding: 6px; cursor: pointer; text-align: center; background: white; transition: border-color .15s; }
+        .item:hover { border-color: #0073aa; }
+        .item.selected { border-color: #0073aa; background: #eaf6ff; }
+        .item img, .item video { width: 100%; height: 80px; object-fit: cover; border-radius: 4px; display: block; }
+        .item .folder-icon { font-size: 40px; }
+        .item .label { font-size: 11px; margin-top: 4px; word-break: break-all; color: #333; }
+        .footer { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; }
+        .footer button { padding: 6px 16px; border-radius: 4px; border: 1px solid #ccc; cursor: pointer; }
+        .footer .insert-btn { background: #0073aa; color: white; border: none; }
+        .footer .insert-btn:disabled { background: #ccc; cursor: not-allowed; }
+        #upload-progress { font-size: 12px; color: #555; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <div class="breadcrumb">
+            {% if parent_dir is not None %}
+                <a onclick="goTo('{{ parent_dir }}')">⬅ Retour</a> |
+            {% endif %}
+            📁 /{{ current_dir|default:"racine" }}
+        </div>
+        <div>
+            <input type="file" id="file-input" accept="image/*,video/*" style="display:none">
+            <button class="upload-btn" onclick="document.getElementById('file-input').click()">⬆ Uploader</button>
+            <span id="upload-progress"></span>
+        </div>
+    </div>
+
+    <div class="grid" id="grid">
+        {% for folder in folders %}
+            <div class="item" onclick="goTo('{{ current_dir }}/{{ folder }}')">
+                <div class="folder-icon">📁</div>
+                <div class="label">{{ folder }}</div>
+            </div>
+        {% endfor %}
+
+        {% for f in files %}
+            <div class="item" data-url="{{ f.url }}" onclick="selectItem(this, '{{ f.url }}')">
+                {% if f.is_video %}
+                    <video src="{{ f.url }}" muted></video>
+                {% else %}
+                    <img src="{{ f.url }}" alt="{{ f.name }}">
+                {% endif %}
+                <div class="label">{{ f.name }}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <button onclick="window.parent.tinymce.activeEditor.windowManager.getWindows()[0].close()">Annuler</button>
+        <button class="insert-btn" id="insert-btn" disabled onclick="insertSelected()">Insérer</button>
+    </div>
+
+    <script>
+        const csrftoken = "{{ csrf_token }}";
+        let selectedUrl = null;
+
+        function goTo(dir) {
+            const cleanDir = dir.replace(/^\/+/, '');
+            const filetype = "{{ filetype }}";
+            window.location.href = "?dir=" + encodeURIComponent(cleanDir) + "&filetype=" + encodeURIComponent(filetype);
+        }
+
+        function selectItem(el, url) {
+            document.querySelectorAll('.item.selected').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedUrl = url;
+            document.getElementById('insert-btn').disabled = false;
+        }
+
+        function insertSelected() {
+            if (!selectedUrl) return;
+            // Renvoie l'URL choisie à TinyMCE via postMessage (mécanisme attendu par windowManager.openUrl)
+            window.parent.postMessage({ mceAction: 'insertMedia', content: selectedUrl }, '*');
+        }
+
+        document.getElementById('file-input').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('dir', "{{ current_dir }}");
+
+            const progress = document.getElementById('upload-progress');
+            progress.textContent = "Envoi en cours...";
+
+            fetch("{% url 'news:media_upload' %}", {
+                method: 'POST',
+                headers: { 'X-CSRFToken': csrftoken },
+                body: formData
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    progress.textContent = "✔ Envoyé";
+                    setTimeout(() => window.location.reload(), 500);
+                } else {
+                    progress.textContent = "Erreur : " + (data.error || 'inconnue');
+                }
+            })
+            .catch(() => { progress.textContent = "Erreur réseau"; });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{% include 'fr/header_fr.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Header Start -->
+
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">Galerie photos</h1>
+        <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'news:accueil' %}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'news:galerie' %}">Galerie photos</a></li>
+        </ol>    
+    </div>
+</div>
+<!-- Header End -->
+<div class="container py-5">
+    <h1 class="text-center mb-5">Galerie photos</h1>
+
+    <div class="row g-4">
+        {% for groupe in page_obj %}
+        <div class="col-lg-6 col-xl-3">
+            <div class="causes-item">
+                <!-- Image de couverture -->
+                <div class="causes-img">
+                    <img src="{{ groupe.vignette.photo.url }}"
+                         class="img-fluid w-100"
+                         alt="{{ groupe.titre }}"
+                         style="height: 200px; object-fit: cover;">
+                    <!-- Badge / infos superposées -->
+                    <div class="causes-link pb-2 px-3 d-flex justify-content-between">
+                        <small class="text-white">
+                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                            {{ groupe.vignette.date_activite|date:"d/m/Y" }}
+                        </small>
+                        {% if groupe.count > 1 %}
+                        <small class="text-white">
+                            <i class="fas fa-images text-primary me-2"></i>
+                            {{ groupe.count }} photos
+                        </small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Barre de progression (optionnelle – ici on simule avec le nombre de photos) -->
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar"
+                         style="width: {{ groupe.count|add:0 }}%;"
+                         aria-valuenow="{{ groupe.count }}"
+                         aria-valuemin="0"
+                         aria-valuemax="10">
+                        <span>{{ groupe.count }} photo{{ groupe.count|pluralize }}</span>
+                    </div>
+                </div>
+
+                <!-- Contenu -->
+                <div class="causes-content p-4">
+                    <h4 class="mb-3">{{ groupe.titre }}</h4>
+                    <p class="mb-4">{{ groupe.vignette.description|truncatewords:15 }}</p>
+                    <!-- Bouton ouvrant la modale -->
+                    <button class="btn-hover-bg btn btn-success text-white py-2 px-4"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal-{{ forloop.counter }}">
+                        Lire plus
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modale / lightbox pour ce groupe -->
+        <div class="modal fade" id="modal-{{ forloop.counter }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ groupe.titre }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="carousel-{{ forloop.counter }}" class="carousel slide">
+                            <div class="carousel-inner">
+                                {% for photo in groupe.photos %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <img src="{{ photo.photo.url }}"
+                                         class="d-block w-100"
+                                         alt="{{ photo.titre }}"
+                                         style="max-height: 70vh; object-fit: contain;">
+                                    {% if photo.description %}
+                                    <div class="carousel-caption bg-dark bg-opacity-50 rounded p-2">
+                                        <p class="mb-0">{{ photo.description }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            {% if groupe.count > 1 %}
+                            <button class="carousel-control-prev" type="button"
+                                    data-bs-target="#carousel-{{ forloop.counter }}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button"
+                                    data-bs-target="#carousel-{{ forloop.counter }}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                            {% endif %}
+                        </div>
+
+                        <!-- Miniatures de navigation -->
+                        {% if groupe.count > 1 %}
+                        <div class="d-flex gap-2 mt-3 justify-content-center flex-wrap">
+                            {% for photo in groupe.photos %}
+                            <img src="{{ photo.photo.url }}"
+                                 class="thumb-nav rounded"
+                                 style="width: 70px; height: 50px; object-fit: cover; cursor: pointer; opacity: {% if forloop.first %}1{% else %}0.5{% endif %};"
+                                 data-bs-target="#carousel-{{ forloop.parentloop.counter }}"
+                                 data-bs-slide-to="{{ forloop.counter0 }}"
+                                 onclick="document.querySelectorAll('#modal-{{ forloop.parentloop.counter }} .thumb-nav').forEach(t => t.style.opacity = 0.5); this.style.opacity = 1;">
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Aucune photo disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (inchangée) -->
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page=1">&laquo; Première</a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Précédent</a></li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">&laquo; Première</span></li>
+                <li class="page-item disabled"><span class="page-link">Précédent</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Suivant</a></li>
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Dernière &raquo;</a></li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Suivant</span></li>
+                <li class="page-item disabled"><span class="page-link">Dernière &raquo;</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<style>
+    .galerie-card { cursor: pointer; transition: transform 0.2s; }
+    .galerie-card:hover { transform: translateY(-4px); }
+</style>
+{% endblock %}

@@ -1,0 +1,323 @@
+{% load static %}
+ 
+            </div>
+        </div> 
+        <!-- Copyright End -->
+
+
+
+<!-- Footer Start -->
+<div class="container-fluid footer bg-dark text-body py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Newsletter Section -->
+            <div class="col-md-6 col-lg-6 col-xl-4">
+                <div class="footer-item">
+                    <h4 class="mb-4 text-white">Subscribe to our newsletter</h4>
+                    <p class="mb-4">Receive our news and publications directly in your inbox</p>
+                    
+                    <!-- Formulaire d'inscription Mailchimp simplifié -->
+                    <div id="mc_embed_signup">
+                        <form action="https://pan-afrique.us5.list-manage.com/subscribe/post?u=8b2ba763cb5358a9dadd19f53&amp;id=20c6c2339e&amp;f_id=00bdc2e1f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank">
+                            <div id="mc_embed_signup_scroll">
+                                <div class="mc-field-group">
+                                    <input type="email" name="EMAIL" class="required email form-control" id="mce-EMAIL" placeholder="Your email address" required value="" style="border-radius: 30px; padding: 12px 20px;">
+                                </div>
+                                <div id="mce-responses" class="clear foot">
+                                    <div class="response" id="mce-error-response" style="display: none;"></div>
+                                    <div class="response" id="mce-success-response" style="display: none;"></div>
+                                </div>
+                                <div aria-hidden="true" style="position: absolute; left: -5000px;">
+                                    <input type="text" name="b_8b2ba763cb5358a9dadd19f53_20c6c2339e" tabindex="-1" value="">
+                                </div>
+                                <div class="clear foot mt-3">
+                                    <input type="submit" name="subscribe" id="mc-embedded-subscribe" class="btn btn-success w-100" value="Subscribe" style="border-radius: 30px; padding: 12px;">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Links -->
+            <div class="col-md-6 col-lg-6 col-xl-2">
+                <div class="footer-item d-flex flex-column">
+                    <h4 class="mb-4 text-white">Menu</h4>
+                    <a href="{% url 'news:accueil' %}"><i class="fas fa-angle-right me-2"></i> Home</a>
+                    <a href="{% url 'news:ongoing_project' %}"><i class="fas fa-angle-right me-2"></i>Projects and programs</a>
+                    <a href="{% url 'news:partners' %}"><i class="fas fa-angle-right me-2"></i> Partners</a>
+                    <a href="{% url 'news:reports' %}"><i class="fas fa-angle-right me-2"></i> Publications</a>
+                    <a href="{% url 'news:news' %}"><i class="fas fa-angle-right me-2"></i> News</a>
+                    <a href="{% url 'news:home' %}"><i class="fas fa-angle-right me-2"></i> Anglais</a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-md-6 col-lg-6 col-xl-3">
+                <div class="footer-item">
+                    <h4 class="mb-4 text-white">Our network </h4>
+                    <div class="d-flex flex-column">
+                        <div class="mb-3">
+                            <i class="fas fa-map-marker-alt text-success me-2"></i>
+                            <span>N°245, Cité ASECNA 2, Ouakam, Dakar - Sénégal</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-phone-alt text-success me-2"></i>
+                            <span>+221 33 825 49 14</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-envelope text-success me-2"></i>
+                            <span>panafrica@pan-afrique.org</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-map-pin text-success me-2"></i>
+                            <span>BP : 15938 Dakar-Fann</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="col-md-6 col-lg-6 col-xl-3">
+                <div class="footer-item">
+                    <h4 class="mb-4 text-white">Our Gallery</h4>
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-1.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-1.jpg' %}" data-lightbox="footerGallery-1"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-2.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-2.jpg' %}" data-lightbox="footerGallery-2"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-3.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-3.jpg' %}" data-lightbox="footerGallery-3"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-4.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-4.jpg' %}" data-lightbox="footerGallery-4"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-5.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-5.jpg' %}" data-lightbox="footerGallery-5"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="footer-gallery">
+                                <img src="{% static 'img/gallery-footer-6.jpg' %}" class="img-fluid w-100" alt="">
+                                <div class="footer-search-icon">
+                                    <a href="{% static 'img/gallery-footer-6.jpg' %}" data-lightbox="footerGallery-6"><i class="fas fa-search-plus text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-5 text-center text-md-start">
+                <span class="text-body">
+                    <i class="fas fa-copyright text-light me-2"></i>
+                    PAN Africa 2025 - Tous droits réservés
+                </span>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                    <a href="https://www.facebook.com/panafrica2015" target="_blank" class="btn-square text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://x.com/Panafricaorg" target="_blank" class="btn-square text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/panafrica2015/" target="_blank" class="btn-square text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/pan-afrique/about/?viewAsMember=true" target="_blank" class="btn-square text-white">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-3 text-center text-md-end">
+                <span class="text-body">
+                    Site développé par <a href="#" class="text-success text-decoration-none">Mediasoft</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+<!-- Styles additionnels pour le footer -->
+<style>
+.footer {
+    background: #1a1a1a !important;
+}
+
+.footer-item a {
+    color: #bbb;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.footer-item a:hover {
+    color: #28a745;
+    transform: translateX(5px);
+}
+
+.footer-gallery {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.footer-gallery img {
+    transition: transform 0.3s ease;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.footer-gallery:hover img {
+    transform: scale(1.1);
+}
+
+.footer-search-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.footer-gallery:hover .footer-search-icon {
+    opacity: 1;
+}
+
+.footer-search-icon a {
+    font-size: 20px;
+    color: white;
+}
+
+.btn-square {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-square:hover {
+    background: #28a745;
+    transform: translateY(-3px);
+}
+
+.copyright {
+    background: #111;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+#mc-embed-signup input:focus {
+    outline: none;
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #28a745;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 99;
+}
+
+.back-to-top:hover {
+    background: #1e7e34;
+    transform: translateY(-3px);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .copyright .text-center {
+        margin-top: 10px;
+    }
+    
+    .footer-item {
+        text-align: center;
+    }
+    
+    .footer-item a {
+        display: inline-block;
+    }
+    
+    .btn-square {
+        width: 40px;
+        height: 40px;
+    }
+}
+</style>
+
+<!-- Mailchimp scripts -->
+<script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+<script type="text/javascript">
+(function($) {
+    window.fnames = new Array(); 
+    window.ftypes = new Array();
+    fnames[0]='EMAIL';
+    ftypes[0]='email';
+    fnames[1]='FNAME';
+    ftypes[1]='text';
+    fnames[2]='LNAME';
+    ftypes[2]='text';
+}(jQuery));
+var $mcj = jQuery.noConflict(true);
+</script>

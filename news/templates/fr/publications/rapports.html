@@ -1,0 +1,202 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+{% load i18n %}
+
+<!-- <body>-->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+        <div class="container text-center py-5" style="max-width: 900px;">
+            <h3 class="text-white display-3 mb-4">Rapports</h1>
+            <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'news:home' %}">Accueil</a></li>
+                <li class="breadcrumb-item  text-white">Publications</li>
+                <li class="breadcrumb-item active text-white">Rapports</li>
+            </ol>    
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Causes Start -->
+    <div class="container-fluid causes py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                <h5 class="text-uppercase text-success">Rapports</h5>
+            </div>
+            <div class="row g-4">
+                <div class="tab-class bg-secondary p-4">
+                    <ul class="nav d-flex mb-2">
+                        <li class="nav-item mb-3">
+                            <a class="d-flex py-2 text-center bg-white active" data-bs-toggle="pill" href="#tab-1">
+                                <span class="text-dark" style="width: 150px;">Rapports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item mb-3">
+                            <a class="d-flex py-2 mx-3 text-center bg-white" data-bs-toggle="pill" href="#tab-2">
+                                <span class="text-dark" style="width: 150px;">Etudes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item mb-3">
+                            <a class="d-flex py-2 text-center bg-white" data-bs-toggle="pill" href="#tab-3">
+                                <span class="text-dark" style="width: 150px;">Briefing</span>
+                            </a>
+                        </li>
+                        <li class="nav-item mb-3">
+                            <a class="d-flex py-2 mx-3  text-center bg-white" data-bs-toggle="pill" href="#tab-4">
+                                <span class="text-dark" style="width: 250px;">Communiqués de presse</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane fade show p-0 active">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <!-- <div class="text-start my-auto"> -->
+                                            <table class="table table-striped" align="Left" style="width: 100%;">
+                                                <thead>
+                                                  <tr>
+                                                    <th>Rapports</th>
+                                                    <th>Categorie</th>
+                                                    <th>Date</th>
+                                                    <th>Télécharger</th>
+                                                  </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for doc in documents %}
+                                                    {% if doc.categoriedoc == "reports" %}
+                                                    <tr>
+                                                      <td>{{ doc.titredoc }}</td>
+                                                      <td>{{ doc.categoriedoc }}</td>
+                                                      <td>{{ doc.date_upload|date:"d/m/Y" }}</td>
+                                                      <td>
+                                                        <a href="{{ doc.fichier.url }}" download class="btn-success text-white py-2 px-4">
+                                                            <i class="fas fa-download"></i> Télécharger
+                                                        </a>
+                                                    </td>
+                                                    </tr>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>    
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tab-2" class="tab-pane fade show p-0">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <table class="table table-striped" align="Left" style="width: 100%;">
+                                            <thead>
+                                              <tr>
+                                                <th>Rapports</th>
+                                                <th>Categorie</th>
+                                                <th>Date</th>
+                                                <th>Télécharger</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for doc in documents %}
+                                                {% if doc.categoriedoc == "studies" %}
+                                                <tr>
+                                                  <td>{{ doc.titredoc }}</td>
+                                                  <td>{{ doc.categoriedoc }}</td>
+                                                  <td>{{ doc.date_upload|date:"d/m/Y" }}</td>
+                                                  <td>
+                                                    <a href="{{ doc.fichier.url }}" download class="btn-success text-white py-2 px-4">
+                                                        <i class="fas fa-download"></i> Télécharger
+                                                    </a>
+                                                </td>
+                                                </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>  
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tab-3" class="tab-pane fade show p-0">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex">
+                                        <table class="table table-striped" align="Left" style="width: 100%;">
+                                            <thead>
+                                              <tr>
+                                                <th>Rapports</th>
+                                                <th>Categorie</th>
+                                                <th>Date</th>
+                                                <th>Télécharger</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for doc in documents %}
+                                                {% if doc.categoriedoc == "briefing" %}
+                                                <tr>
+                                                  <td>{{ doc.titredoc }}</td>
+                                                  <td>{{ doc.categoriedoc }}</td>
+                                                  <td>{{ doc.date_upload|date:"d/m/Y" }}</td>
+                                                  <td>
+                                                    <a href="{{ doc.fichier.url }}" download class="btn-success text-white py-2 px-4">
+                                                        <i class="fas fa-download"></i> Télécharger
+                                                    </a>
+                                                </td>
+                                                </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>  
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                         <div id="tab-4" class="tab-pane fade show p-0">
+                            <div class="container-fluid causes py-5">
+                                <div class="container py-5">
+                                    <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                                        <h5 class="text-uppercase text-success">Communiqués de presse</h5>                  
+                                    </div>
+                                <div class="alert alert-success">
+                                    <strong>Methyl bromide Integrated Pest Management Pesticides in Mali Pesticides in Benin</strong> 
+                                    <ul>
+                                        <li>Pesticides in Cameroon - PRICE : 4 000 Fcfa Out of stock</li>
+                                        <li>Pesticides in Senegal - PRICE : 3 000 Fcfa Available</li>
+                                        <li>Pesticides in Mali - PRICE : 3 000 Fcfa Available</li>
+                                        <li>Genetic engineering in agriculture Available</li>
+                                    </ul>
+                                    </div>
+                                    <div class="alert alert-info">
+                                    <strong>Regulation of hazardous pesticides</strong> 
+                                    <ul>
+                                            <li>Réglementation des pesticides dangereuxRegulation of hazardous pesticides in Cameroon - PRICE : 3 000 Fcfa - Out of stock</li>
+                                            <li>Regulation of hazardous pesticides in Benin - PRICE : 3 000 Fcfa - Out of print</li>
+                                            <li>Regulation of hazardous pesticides in Senegal - PRICE : 3 000 Fcfa - Out of print</li>
+                                            <li>Regulation of hazardous pesticides in Uganda - PRICE : 3 000 Fcfa - Out of print</li>
+
+                                    </ul>
+                                    </div>
+                                    <div class="alert alert-warning">
+                                    <strong>Séries</strong> 
+                                    <ul>
+                                        <li>Série N°1</li>
+                                        <li>Série N°2</li> 
+                                        <li>Série N°3</li> 
+                                        <li>Série N°4</li>
+                                    </ul>
+                                    </div>
+                                </div>
+
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--  Causes End -->
+   
+</body>
+{% include 'fr/footer.html' %} 
+</html> 

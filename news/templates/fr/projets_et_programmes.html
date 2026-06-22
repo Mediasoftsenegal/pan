@@ -1,0 +1,164 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+       <style>
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        .projet-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .projet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .projet-image {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+        }
+        .projet-content {
+            padding: 15px;
+        }
+        .projet-title {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+        .projet-title a {
+            color: #333;
+            text-decoration: none;
+        }
+        .projet-title a:hover {
+            color: #007bff;
+        }
+        .projet-description {
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .projet-date {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 10px;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .pagination a, .pagination span {
+            margin: 0 5px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+        }
+        .pagination .current {
+            background-color: #198754;
+            color: white;
+            border-color:#198754;
+        }
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 15px;
+            background-color: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .read-more:hover {
+            background-color: #198754;
+        }
+    </style>     
+ <!-- Header Start -->
+ <div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">Projets et programmes</h1>
+        <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'news:accueil' %}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'news:projets_et_programmes' %}">Projets et programmes</a></li>
+        </ol>    
+    </div>
+</div>
+<!-- Header End -->
+
+<body>
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+            <h5 class="text-uppercase text-success">Pan africa </h5>
+            <h1 class="mb-0">Nos Projets</h1>
+        </div>
+        <div class="container-fluid blog py-5 mb-5"></div>
+            <div class="row g-4">
+                {% for projet in projets %}
+                <div class="col-lg-6 col-xl-3">
+                     <div class="blog-item">
+                        <div class="blog-img">
+                            {% if projet.photo %}
+                            <img src="{{ projet.photo.url }}" alt="{{ projet.titre }}" class="projet-image">
+                            {% else %}
+                            <div class="projet-image" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999;">
+                            Aucune image
+                        </div>
+                        {% endif %}
+                    
+                        <div class="projet-content">
+                            <h2 class="projet-title">
+                                <a href="{% url 'news:projet_detail' projet.pk %}">
+                                    {{ projet.titre }}
+                                </a>
+                            </h2>
+                            
+                            <div class="projet-description">
+                                {{ projet.description|striptags|truncatechars:150 }}
+                            </div>
+                            
+                            <div class="projet-date">
+                                Créé le {{ projet.date_creation|date:"d/m/Y" }}
+                            </div>
+                            
+                            <a href="{% url 'news:projet_detail' projet.pk %}" class="read-more">
+                                Voir plus →
+                            </a>
+                        </div>
+                    </div>
+                </div>    
+                {% empty %}
+                <p>Aucun projet disponible pour le moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1">&laquo; Première</a>
+            <a href="?page={{ page_obj.previous_page_number }}">Précédente</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Suivante</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Dernière &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    </div>
+</body>
+    {% include 'fr/footer.html' %} 
+</html>

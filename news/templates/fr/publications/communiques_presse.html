@@ -1,0 +1,56 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+{% load i18n %}
+
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+        <div class="container text-center py-5" style="max-width: 900px;">
+            <h3 class="text-white display-3 mb-4">Communiqués de presse</h1>
+            <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'news:home' %}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="#">Publications</a></li>
+                <li class="breadcrumb-item active text-white">Communiqués de presse</li>
+            </ol>    
+        </div>
+    </div>
+
+    <div class="container-fluid causes py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                <h5 class="text-uppercase text-success">Communiqués de presse</h5>                  
+            </div>
+        <div class="alert alert-success">
+          <strong>Methyl bromide Integrated Pest Management Pesticides in Mali Pesticides in Benin</strong> 
+          <ul>
+            <li>Pesticides in Cameroon - PRICE : 4 000 Fcfa Out of stock</li>
+            <li>Pesticides in Senegal - PRICE : 3 000 Fcfa Available</li>
+            <li>Pesticides in Mali - PRICE : 3 000 Fcfa Available</li>
+            <li>Genetic engineering in agriculture Available</li>
+          </ul>
+        </div>
+        <div class="alert alert-info">
+          <strong>Regulation of hazardous pesticides</strong> 
+          <ul>
+                <li>Réglementation des pesticides dangereuxRegulation of hazardous pesticides in Cameroon - PRICE : 3 000 Fcfa - Out of stock</li>
+                <li>Regulation of hazardous pesticides in Benin - PRICE : 3 000 Fcfa - Out of print</li>
+                <li>Regulation of hazardous pesticides in Senegal - PRICE : 3 000 Fcfa - Out of print</li>
+                <li>Regulation of hazardous pesticides in Uganda - PRICE : 3 000 Fcfa - Out of print</li>
+
+        </ul>
+        </div>
+        <div class="alert alert-warning">
+          <strong>Séries</strong> 
+          <ul>
+            <li>Série N°1</li>
+            <li>Série N°2</li> 
+            <li>Série N°3</li> 
+            <li>Série N°4</li>
+          </ul>
+        </div>
+    </div>
+
+    </body>
+    {% include 'fr/footer.html' %} 
+</html> 

@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Pesticide Action Network (PAN) Africa</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Roboto&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Owl Carousel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    
+    <style>
+        /* Styles pour la barre de recherche */
+        .search-container {
+            position: relative;
+            margin-left: 15px;
+        }
+        
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-input {
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 15px;
+            font-size: 14px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            width: 250px;
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+        }
+        
+        .search-btn {
+            background: #28a745;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            margin-left: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: #1e7e34;
+            transform: scale(1.05);
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .search-result-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .search-result-item a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+        
+        .search-result-item a:hover {
+            color: #28a745;
+        }
+        
+        .no-result {
+            padding: 15px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* ===== OPTIMISATION DU LOGO ===== */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .logo-image {
+            height: 80px;
+            width: auto;
+            max-width: 180px;
+            transition: all 0.3s ease;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            margin-left: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.2;
+            display: none; /* Caché par défaut, visible sur grands écrans */
+        }
+
+        .logo-text small {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: #28a745;
+            letter-spacing: 1px;
+        }
+
+        /* Sur les grands écrans, afficher le texte */
+        @media (min-width: 1200px) {
+            .logo-text {
+                display: block;
+            }
+        }
+
+        /* Sur les petits écrans, réduire la taille du logo */
+        @media (max-width: 768px) {
+            .logo-image {
+                height: 60px;
+                max-width: 140px;
+            }
+        }
+
+        /* Sur très petits écrans */
+        @media (max-width: 576px) {
+            .logo-image {
+                height: 50px;
+                max-width: 120px;
+            }
+        }
+
+        /* Effet hover sur le logo */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-link:hover .logo-image {
+            filter: brightness(1.05);
+        }
+        /* ===== FIN OPTIMISATION LOGO ===== */
+
+        @media (max-width: 992px) {
+            .search-container {
+                margin: 10px 15px;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .search-input:focus {
+                width: 100%;
+            }
+            
+            .search-results {
+                width: 100%;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar start -->
+    <div class="container-fluid fixed-top px-0">
+        <div class="container px-0">
+            <div class="topbar">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-md-8">
+                        <div class="topbar-info d-flex flex-wrap">
+                            <a href="#" class="text-light me-4"><i class="fas fa-envelope text-white me-2"></i>panafrica@pan-afrique.org</a>
+                            <a href="#" class="text-light"><i class="fas fa-phone-alt text-white me-2"></i>+221 33 825 49 14</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="topbar-icon d-flex align-items-center justify-content-end">
+                            <a href="https://www.facebook.com/panafrica2015" target="_blank" class="btn-square text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/reels/DW9YsC-jJLb/" target="_blank" class="btn-square text-white me-2"><i class="fab fa-instagram"></i></a>
+                            <a href="https://x.com/Panafricaorg" target="_blank" class="btn-square text-white me-2"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.linkedin.com/company/121914165/admin/dashboard/" target="_blank" class="btn-square text-white me-0"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="navbar navbar-light bg-light navbar-expand-xl">
+                <!-- LOGO OPTIMISÉ -->
+                <a href="{% url 'news:accueil' %}" class="logo-link ms-3">
+                    <div class="logo-container">
+                        <img 
+                            src="{% static 'img/Logo_PAN_Africa.jpg' %}" 
+                            alt="PAN Africa - Pesticide Action Network" 
+                            class="logo-image"
+                            loading="lazy"
+                            width="180"
+                            height="80"
+                        >
+                        <span class="logo-text">
+                            PAN Africa
+                            <small>Pesticide Action Network</small>
+                        </span>
+                    </div>
+                </a>
+                <!-- FIN LOGO OPTIMISÉ -->
+
+                <button class="navbar-toggler py-2 px-3 me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse bg-light" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <a href="{% url 'news:accueil' %}" class="nav-item nav-link active">Accueil</a>
+                        <a href="{% url 'news:projets_et_programmes' %}" class="nav-item nav-link">Projets et programmes</a>
+                        <a href="{% url 'news:partenaires' %}" class="nav-item nav-link">Partenaires</a>
+                        <div class="nav-item dropdown">
+                            <a href="{% url 'news:rapports' %}" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Publications</a>
+                            <div class="dropdown-menu m-0 bg-secondary rounded-0">
+                                <a href="{% url 'news:rapports' %}" class="dropdown-item">Rapports</a>
+                                <a href="{% url 'news:Affiches_posters' %}" class="dropdown-item">Affiches et posters</a>
+                                <a href="{% url 'news:series_education_environ' %}" class="dropdown-item">Séries éducation environmentale</a>
+                                <a href="http://csp.dev4u.it/index.cfm" target="_blank" class="dropdown-item">Pesticides homologués par le comité saheliean des pesticides (CSP / CLISS)</a>
+                                
+                            </div>
+                        </div>
+                        <a href="{% url 'news:actualites' %}" class="nav-item nav-link">Actualités</a>
+                        <a href="{% url 'news:contact_fr' %}" class="nav-item nav-link">Contact</a>
+                        <a href="{% url 'news:home' %}" class="nav-item nav-link">Anglais</a>
+                    </div>
+                    
+                    <!-- Barre de recherche interne -->
+                    <div class="search-container">
+                        <form class="search-form" method="GET" action="{% url 'news:recherche' %}" id="searchForm">
+                            <input type="text" 
+                                   name="q" 
+                                   class="search-input" 
+                                   placeholder="Rechercher..." 
+                                   id="searchInput"
+                                   autocomplete="off">
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Résultats de recherche en direct -->
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- JavaScript pour la recherche en direct -->
+    <script>
+    // Recherche en direct (AJAX)
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    let searchTimeout;
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            
+            if (query.length > 2) {
+                searchTimeout = setTimeout(function() {
+                    fetchRecherche(query);
+                }, 300);
+            } else {
+                searchResults.classList.remove('active');
+            }
+        });
+        
+        // Fermer les résultats quand on clique ailleurs
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+    }
+    
+    function fetchRecherche(query) {
+        fetch(`/recherche/ajax/?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                afficherResultats(data);
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+            });
+    }
+    
+    function afficherResultats(resultats) {
+        if (resultats.length === 0) {
+            searchResults.innerHTML = '<div class="no-result">Aucun résultat trouvé</div>';
+            searchResults.classList.add('active');
+            return;
+        }
+        
+        let html = '';
+        resultats.forEach(item => {
+            html += `
+                <div class="search-result-item">
+                    <a href="${item.url}">
+                        <strong>${item.titre}</strong>
+                        <small class="text-muted d-block">${item.categorie}</small>
+                    </a>
+                </div>
+            `;
+        });
+        
+        searchResults.innerHTML = html;
+        searchResults.classList.add('active');
+    }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

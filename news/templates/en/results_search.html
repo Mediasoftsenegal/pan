@@ -1,0 +1,258 @@
+{% include 'en/header_en.html' %}
+{% load static %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">Search results</h3>
+        <p class="fs-5 text-white mb-4">Find what you are looking for on our site</p>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'news:accueil' %}">Home</a></li>
+            <li class="breadcrumb-item active text-success">Search</li>
+        </ol>
+        <div class="mt-4">
+            <form method="GET" action="{% url 'news:search' %}" class="d-flex justify-content-center">
+                <div class="input-group" style="max-width: 500px;">
+                    <input type="text" 
+                           name="q" 
+                           class="form-control form-control-lg" 
+                           placeholder="Rechercher..." 
+                           value="{{ query }}"
+                           style="border-radius: 30px 0 0 30px;">
+                    <button type="submit" class="btn btn-success" style="border-radius: 0 30px 30px 0;">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+
+<!-- Search Results Start -->
+<div class="container-fluid about py-5">
+    <div class="container py-5">
+        {% if query %}
+            <div class="row g-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Results for : <span class="text-success">"{{ query }}"</span></h2>
+                    <p class="fs-5 mb-4">{{ total_count }} result(s) found</p>
+                </div>
+            </div>
+
+            <!-- Résultats des Actualités/News -->
+            {% if news_results %}
+            <div class="row g-5 mb-5">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h3 class="text-success mb-4">
+                            <i class="fas fa-newspaper me-2"></i>News
+                            <span class="badge bg-success ms-2">{{ news_results|length }}</span>
+                        </h3>
+                    </div>
+                    <div class="row g-4">
+                        {% for item in news_results %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm hover-shadow">
+                                {% if item.image %}
+                                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.translations.title }}" style="height: 200px; object-fit: cover;">
+                                {% else %}
+                                <img src="{% static 'img/default-news.jpg' %}" class="card-img-top" alt="Image par défaut" style="height: 200px; object-fit: cover;">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <a href="{% url 'news:article' item.slug %}" class="text-dark text-decoration-none">
+                                            {{ item.translations.title }}
+                                        </a>
+                                    </h5>
+                                    <p class="card-text">
+                                        {{ item.translations.content|truncatewords:20|striptags|safe }}
+                                    </p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar-alt me-1"></i>
+                                        {{ item.published_date|date:"d/m/Y" }}
+                                    </small>
+                                </div>
+                                <div class="card-footer bg-transparent border-top-0">
+                                    <a href="{% url 'news:article' item.slug %}" class="btn btn-success btn-sm">
+                                        Read more <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Résultats des Documents -->
+            {% if document_results %}
+            <div class="row g-5 mb-5">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h3 class="text-success mb-4">
+                            <i class="fas fa-file-alt me-2"></i>Documents
+                            <span class="badge bg-success ms-2">{{ document_results|length }}</span>
+                        </h3>
+                    </div>
+                    <div class="list-group">
+                        {% for doc in document_results %}
+                        <a href="{{ doc.fichier.url }}" target="_blank" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-1 text-success">
+                                        <i class="fas fa-file-pdf me-2"></i>{{ doc.titredoc }}
+                                    </h5>
+                                    <small class="text-muted">
+                                        <i class="fas fa-tag me-1"></i>Category: 
+                                        <span class="badge bg-secondary">{{ doc.get_categoriedoc_display }}</span>
+                                    </small>
+                                </div>
+                                <div>
+                                    <small class="text-muted me-3">
+                                        <i class="fas fa-calendar-alt me-1"></i>
+                                        {{ doc.date_upload|date:"d/m/Y" }}
+                                    </small>
+                                    <i class="fas fa-download text-success"></i>
+                                </div>
+                            </div>
+                            <p class="mb-1 mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>Click to download the document
+                                </small>
+                            </p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Résultats des Catégories -->
+            {% if categorie_results %}
+            <div class="row g-5 mb-5">
+                <div class="col-12">
+                    <div class="section-title">
+                        <h3 class="text-success mb-4">
+                            <i class="fas fa-tags me-2"></i>Category
+                            <span class="badge bg-success ms-2">{{ categorie_results|length }}</span>
+                        </h3>
+                    </div>
+                    <div class="row g-3">
+                        {% for cat in categorie_results %}
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-folder-open fa-3x text-success mb-3"></i>
+                                    <h5 class="card-title">{{ cat.nom }}</h5>
+                                    <p class="card-text">
+                                        <small class="text-muted">Tags: {{ cat.tags }}</small>
+                                    </p>
+                                    <a href="{% url 'news:categorie_detail' cat.id %}" class="btn btn-outline-success btn-sm">
+                                        See publications <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Aucun résultat -->
+            {% if total_count == 0 %}
+            <div class="row g-5">
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-4"></i>
+                    <h3 class="mb-3">No results found</h3>
+                    <p class="fs-5 mb-4">Sorry, no content matches your search "{{ query }}".</p>
+                    <div class="alert alert-info d-inline-block">
+                        <strong>Suggestions :</strong>
+                        <ul class="text-start mt-2 mb-0">
+                            <li>Check keyword spelling</li>
+                            <li>Use more general terms</li>
+                            <li>Try other keywords</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <!-- Pas de requête de recherche -->
+            <div class="row g-5">
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-4"></i>
+                    <h3 class="mb-3">Perform a search</h3>
+                    <p class="fs-5 mb-4">Use the search bar above to find content on our site.</p>
+                    
+                    <div class="row justify-content-center mt-5">
+                        <div class="col-md-8">
+                            <h5 class="mb-3">Search suggestions :</h5>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <a href="?q=pesticides" class="btn btn-outline-success">Pesticides</a>
+                                <a href="?q=femmes" class="btn btn-outline-success">Women</a>
+                                <a href="?q=agriculture" class="btn btn-outline-success">Agriculture</a>
+                                <a href="?q=environnement" class="btn btn-outline-success">Environment</a>
+                                <a href="?q=leadership" class="btn btn-outline-success">Leadership</a>
+                                <a href="?q=rapports" class="btn btn-outline-success">Reports</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.hover-shadow {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+    transition: all 0.3s ease;
+}
+.card-img-top {
+    object-fit: cover;
+}
+.list-group-item {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #e0e0e0;
+}
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+    border-color: #28a745;
+}
+.section-title {
+    border-left: 4px solid #28a745;
+    padding-left: 15px;
+}
+.btn-outline-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(40,167,69,0.3);
+}
+.input-group input:focus {
+    box-shadow: none;
+    border-color: #28a745;
+}
+.bg-breadcrumb {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "img/bg-breadcrumb.jpg" %}');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+</style>
+
+{% include 'fr/footer.html' %}

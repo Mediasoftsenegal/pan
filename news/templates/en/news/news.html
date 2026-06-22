@@ -1,0 +1,68 @@
+{% include 'en/header_en.html' %} 
+{% load static %}
+{% load i18n %}
+
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h3 class="text-white display-3 mb-4">Latest News </h1>
+                    <p class="fs-5 text-white mb-4">Feeding the world without poisoning it, healthy agriculture for healthy food</p>
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'news:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">news</a></li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+         <!-- Blog Start -->
+         <div class="container-fluid blog py-5 mb-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Pan africa Updates</h5>
+                    <h1 class="mb-0">Latest news</h1>
+                </div>
+                <div class="row g-4">
+                    {% for news_News in page_obj %}
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                            <div class="blog-img">
+                                <img src="{% get_media_prefix %}{{ news_News.image }}" class="img-fluid w-100" alt="">
+                                <div class="blog-info">
+                                    <span><i class="fa fa-clock"></i> {{ news_News.published_date |date:"d M, Y"  }}</span>
+                                    <div class="d-flex">
+                                        <span class="me-3">{{ news_News.categorie }}  </span>
+                                    </div>
+                                </div>
+                                <div class="search-icon">
+                                    <a href="{% get_media_prefix %}{{ news_News.image }}" data-lightbox="Blog-1" class="my-auto"><i class="fas fa-search-plus btn-primary text-white p-3"></i></a>
+                                </div>
+                            </div>
+                            <div class="text-dark border p-4 ">
+                                <h4 class="mb-4">{{ news_News.title_en|safe|truncatewords:15 }}</h4>                              
+                                <div class="d-flex">
+                                    
+                                    <span class="me-3">Author : {{ news_News.auteur }} </span>
+                                </div>
+                                <p class="mb-4">{{ news_News.content|safe|truncatewords:15 }}</p>
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="{% url 'news:detail' news_News.slug %}">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                           
+                           
+                        </div>
+                    </div> -->
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <!-- Blog End -->
+      
+    </body>
+    {% include 'en/footer.html' %} 
+</html>
+      

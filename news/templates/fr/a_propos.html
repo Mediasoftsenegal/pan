@@ -1,0 +1,114 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h3 class="text-white display-3 mb-4">A propos</h1>
+                <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'news:accueil' %}">Accueil</a></li>
+                    <li class="breadcrumb-item active text-white">A propos</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- About Start -->
+        <div class="container-fluid about  py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-xl-5">
+                        <div class="h-100">
+                            <img src="{% static 'img/whoarewe.png' %}" class="img-fluid w-100 h-90" alt="Image">
+                        </div>
+                    </div>
+                    <div class="col-xl-7">
+                        <h5 class="text-uppercase text-success">PAN Africa</h5>
+                        <h1 class="mb-4">Pesticide Action Network (PAN) Africa est un réseau d’informations et d’actions pour le contrôle des pesticides.</h1>
+                        <p class="fs-5 mb-4" align="justify">PAN Africa est establir à Dakar depuis Mai 1996.Il fait partie de Pesticide Action Network International, une coalition à l’échelle mondiale de groupes de volontaires, d’organisations de la Société Civile, d’instituts de recherche, d’universités et de citoyens œuvrant pour l’adoption de pratiques écologiques saines en lieu et place de l’utilisation des pesticides chimiques dangereux.practices instead of the use of hazardous chemical pesticides.
+                        </p>
+                        <br>
+                        <p class="fs-5 mb-4">Les membres de PAN Afrique agissent ensemble dans l’indépendance de chacun en vue :</p>
+                        <div class="tab-class bg-secondary p-4">
+                            <ul class="nav d-flex mb-2">
+                                <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 text-center bg-white active" data-bs-toggle="pill" href="#tab-1">
+                                        <span class="text-dark" style="width: 150px;"> En premier lieu</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 mx-3 text-center bg-white" data-bs-toggle="pill" href="#tab-2">
+                                        <span class="text-dark" style="width: 150px;"> En Second</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 text-center bg-white" data-bs-toggle="pill" href="#tab-3">
+                                        <span class="text-dark" style="width: 150px;">Au final</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab-1" class="tab-pane fade show p-0 active">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                    <p class="mb-4">
+                                                        <ul>
+                                                            <li>d’informer et de sensibiliser sur les dangers liés à l’utilisation des pesticides dans l’agriculture et dans la lutte contre les vecteurs de maladies ;</li><br>
+                                                            <li>d’œuvrer à la compréhension par le public des questions complexes et des enjeux liés à l’utilisation des pesticides;</li>
+                                                        </ul>
+                                                        
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="tab-2" class="tab-pane fade show p-0">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                  
+                                                    <p class="mb-4">                                                        
+                                                        <ul>
+                                                            <li>de mobiliser l’opinion publique et de canaliser les efforts dans le but de faire face de façon efficace à l’ensemble des problèmes posés par la fabrication, l’utilisation, la distribution et stockage des pesticides ;</li><br>
+                                                            <li> d’œuvrer à la recherche et à la diffusion de méthodes et techniques adaptées aux différents écosystèmes africains et constituant des alternatives aux pesticides chimiques dangereux et coûteux ;</li>
+                                                        </ul>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="tab-3" class="tab-pane fade show p-0">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                
+                                                    <p class="mb-4">
+                                                        <ul>
+                                                            <li>de promouvoir la protection de l’environnement et l’agriculture durable basées sur une gestion rationnelle et une valorisation des ressources locales ;</li><br>
+                                                            <li> de mener des activités de plaidoyer auprès des décideurs pour les changements de politiques et pour une meilleure gestion des pesticides.</li>
+                                                        </ul>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                           </div> 
+                           </div>
+                            <p class="fs-5 mb-4" align="justify"> PAN Africa, est établi à Dakar depuis mai 1996. Il coordonne les activités des membres du réseau à l’échelle du continent.</p>
+                    
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+    </body>
+    {% include 'fr/footer.html' %} 
+</html>

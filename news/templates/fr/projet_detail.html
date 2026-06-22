@@ -1,0 +1,72 @@
+{% include 'fr/header_fr.html' %}
+{% load static %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h3 class="text-white display-3 mb-4">Projets et programmes</h1>
+        <p class="fs-5 text-white mb-4">Nourrir le monde sans l'empoisonner, une agriculture saine pour une alimentation saine</p>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'news:accueil' %}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'news:projets_et_programmes' %}">Projets et programmes</a></li>
+        </ol>    
+    </div>
+</div>
+<!-- Header End -->
+
+<body>
+    <div class="container-fluid about py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <!-- Carte du projet -->
+                    <div class="card shadow-lg border-0">
+                        <!-- Image en haut -->
+                        <div class="card-img-top p-3">
+                            {% if projet.photo %}
+                                <img src="{{ projet.photo.url }}" 
+                                     class="img-fluid w-100" 
+                                     alt="{{ projet.titre }}"
+                                     style="max-height: 500px; object-fit: cover; border-radius: 10px;">
+                            {% else %}
+                                <div class="bg-light p-5 text-center" style="border-radius: 10px; min-height: 300px;">
+                                    <p class="text-muted">Aucune image disponible</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Texte en bas -->
+                        <div class="card-body">
+                            <!-- Titre -->
+                            <h3 class="card-title text-success mb-3">{{ projet.titre }}</h3>
+                            
+                            <!-- Description -->
+                            <div class="card-text fs-5 mb-4">
+                                {{ projet.description|safe }}
+                            </div>
+
+                            <!-- Métadonnées -->
+                            <div class="row text-muted small mb-4">
+                                <div class="col-md-6">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <strong>Créé :</strong> {{ projet.date_creation|date:"d/m/Y" }}
+                                </div>
+                                <div class="col-md-6">
+                                    <i class="fas fa-edit"></i>
+                                    <strong>Modifié :</strong> {{ projet.date_modification|date:"d/m/Y" }}
+                                </div>
+                            </div>
+
+                            <!-- Bouton retour -->
+                            <a href="{% url 'news:projets_et_programmes' %}" class="btn btn-success">
+                                <i class="fas fa-arrow-left"></i> Retour à la liste des projets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+{% include 'fr/footer.html' %}

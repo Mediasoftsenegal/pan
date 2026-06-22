@@ -1,0 +1,88 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+{% load i18n %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h3 class="text-white display-3 mb-4">Contact</h1>
+                <p class="fs-5 text-white mb-4">Aidez aujourd'hui, car demain vous serez peut-être celui qui aura besoin de plus d'aide !</p>
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active text-white">Contact</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- Contact Start -->
+        <div class="container-fluid bg-light py-5">
+            <div class="container py-5">
+                <div class="contact p-5">
+                    <div class="row g-4">
+                        <div class="col-xl-5">
+                            <h1 class="mb-4">Prennez contact</h1>
+                            
+                            <form>
+                                <div class="row gx-4 gy-3">
+                                    <div class="col-xl-6">
+                                        <input type="text" class="form-control bg-white border-0 py-3 px-4" placeholder="Prénom">
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <input type="email" class="form-control bg-white border-0 py-3 px-4" placeholder="Email">
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <input type="text" class="form-control bg-white border-0 py-3 px-4" placeholder="Tel.">
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <input type="text" class="form-control bg-white border-0 py-3 px-4" placeholder="Objet">
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control bg-white border-0 py-3 px-4" rows="7" cols="10" placeholder="Message"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn-hover-bg btn btn-primary w-100 py-3 px-5" type="submit">Envoyer</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-xl-7">
+                            <div>
+                                <div class="row g-4">
+                                    <div class="col-lg-4">
+                                        <div class="bg-white p-4">
+                                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-2"></i>
+                                            <h4>Addresse</h4>
+                                            <p class="mb-0">Head office N°245, Cité ASECNA 2, Ouakam, Dakar - Sénégal</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="bg-white p-4">
+                                            <i class="fas fa-envelope fa-2x text-primary mb-2"></i>
+                                            <h4>Mail</h4>
+                                            <p class="mb-0"> panafrica@pan-afrique.org</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="bg-white p-4">
+                                            <i class="fa fa-phone-alt fa-2x text-primary mb-2"></i>
+                                            <h4>Tel.</h4>
+                                            <p class="mb-0"> +221 33 825 49 14</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                       <iframe width="725" height="375" src="https://www.openstreetmap.org/export/embed.html?bbox=-17.494418621063236%2C14.728204466310242%2C-17.49073058366776%2C14.731441852762432&amp;layer=mapnik&amp;marker=14.729823165547655%2C-17.492574602365494" style="border: 1px solid black"></iframe>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Contact End -->
+
+        <!-- Footer Start -->
+    </body>
+    {% include 'fr/footer.html' %} 
+</html> 

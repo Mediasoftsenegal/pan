@@ -1,0 +1,1031 @@
+{% include 'fr/header_fr.html' %} 
+{% load static %}
+{% block content %}
+<!-- carroussel.html -->
+<div class="container-fluid px-0 position-relative" style="height: 600px; overflow: hidden; background: #000;">
+    <div id="carouselId" class="carousel slide h-100" data-bs-ride="carousel">
+        <!-- Indicateurs -->
+        <ol class="carousel-indicators" style="bottom: 20px; z-index: 25;">
+            {% for i in total_slides %}
+                <li data-bs-target="#carouselId" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></li>
+            {% endfor %}
+        </ol>
+        
+        <!-- Slides -->
+        <div class="carousel-inner h-100">
+            {% for carous in carrousels %}
+                <div class="carousel-item h-100 {% if forloop.first %}active{% endif %}">
+                    {% if carous.image %}
+                        <img src="{{ carous.image.url }}" class="d-block w-100 h-100" alt="{{ carous.titre }}" style="object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center h-100">
+                            <h3>Image non disponible</h3>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Caption -->
+                    <div class="carousel-caption" style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        display: flex !important;
+                        align-items: center;
+                        justify-content: center;
+                        background: rgba(0, 0, 0, 0.5);
+                        padding: 20px;
+                        z-index: 10;
+                    ">
+                        <div style="
+                            background: rgba(0, 0, 0, 0.75);
+                            padding: 40px 50px;
+                            border-radius: 10px;
+                            max-width: 800px;
+                            width: 90%;
+                            text-align: center;
+                            border: 1px solid rgba(255,255,255,0.1);
+                        ">
+                            <h4 class="text-white text-uppercase fw-bold mb-3" style="letter-spacing: 3px;">{{ carous.titre }}</h4>
+                            <h3 class="text-white mb-3" style="font-size: 2.5rem; font-weight: bold;">{{ carous.sous_titre }}</h3>
+                            <p class="text-white mb-4 fs-6">{{ carous.sous_titre_secondaire }}</p>
+                            
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="carousel-item h-100 active">
+                    <div class="bg-secondary d-flex align-items-center justify-content-center h-100">
+                        <h3 class="text-white">Aucun carrousel disponible</h3>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Boutons de navigation - Positionnés correctement -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev" style="
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 20px;
+            z-index: 20;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        ">
+            <span class="carousel-control-prev-icon" aria-hidden="true" style="
+                width: 20px;
+                height: 20px;
+                display: block;
+                background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e\");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: contain;
+            "></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next" style="
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 20px;
+            z-index: 20;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        ">
+            <span class="carousel-control-next-icon" aria-hidden="true" style="
+                width: 20px;
+                height: 20px;
+                display: block;
+                background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e\");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: contain;
+            "></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</div>
+        <!-- About Start -->
+        <div class="container-fluid about  py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-xl-5">
+                        <div class="h-100">
+                            <img src="{% static 'img/Coordo.png' %}" class="img-fluid w-100 h-90" alt="Image">
+                        </div>
+                    </div>
+                    <div class="col-xl-7">
+                        <h5 class="text-uppercase text-success">Pesticide Action Network(PAN)Africa</h5>
+                        <h1 class="mb-4">PAN Africa est établi à Dakar depuis mai 1996.</h1>
+                        <p class="fs-5 mb-4"> Il coordonne les activités des membres du réseau sur l'ensemble du continent.
+                        </p>
+                        <div class="tab-class bg-secondary p-4">
+                            <ul class="nav d-flex mb-2">
+                                <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 text-center bg-white active" data-bs-toggle="pill" href="#tab-1">
+                                        <span class="text-dark" style="width: 150px;">A propos</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 mx-3 text-center bg-white" data-bs-toggle="pill" href="#tab-2">
+                                        <span class="text-dark" style="width: 150px;">Mission</span>
+                                    </a>
+                                </li>
+                                <!-- <li class="nav-item mb-3">
+                                    <a class="d-flex py-2 text-center bg-white" data-bs-toggle="pill" href="#tab-3">
+                                        <span class="text-dark" style="width: 150px;">Vision</span>
+                                    </a>
+                                </li> -->
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab-1" class="tab-pane fade show p-0 active">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                    <h5 class="text-uppercase mb-3">A propos</h5>
+                                                    <p class="mb-4">Pesticide Action Network (PAN) Africa est un réseau d'information et d'actions pour le contrôle des pesticides. Il fait partie de Pesticides Action Network International, une coalition mondiale de groupes de volontaires, d'organisations de la société civile, d'instituts de recherche, d'universités et de citoyens travaillant pour l'adoption de pratiques environnementales saines au lieu de l'utilisation de pesticides chimiques dangereux.
+                                                    </p>
+                                                    <div class="d-flex align-items-center justify-content-start">
+                                                        <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="{% url 'news:a_propos' %}">Plus d'infos</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="tab-2" class="tab-pane fade show p-0">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                    <h5 class="text-uppercase mb-3">Missions</h5>
+                                                    <p class="mb-4">Les membres de PAN Africa, bien qu'indépendants les uns des autres, travaillent ensemble afin de :
+                                                        <ul>
+                                                            <li> Informer et sensibiliser...</li>
+                                                            <li> Permettre au public de comprendre... </li>
+                                                            <li> Mobiliser l'opinion publique ... </li>
+                                                            <li> Travailler pour la recherche... </li>
+                                                            <li> Promouvoir l'environnement et le développement durable ... </li>
+                                                            <li> Mener des actions de plaidoyer ... </li>
+                                                        </ul>
+                                                    </p>
+                                                    <div class="d-flex align-items-center justify-content-start">
+                                                        <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#">Plus d'infos</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div id="tab-3" class="tab-pane fade show p-0">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="d-flex">
+                                                <div class="text-start my-auto">
+                                                    <h5 class="text-uppercase mb-3">Lorem Ipsum 3</h5>
+                                                    <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has
+                                                    </p>
+                                                    <div class="d-flex align-items-center justify-content-start">
+                                                        <a class="btn-hover-bg btn btn-primary text-white py-2 px-4" href="#">Read More</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+         <!-- Services Start -->
+         <div class="container-fluid service py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Nos actions </h5>
+                    <h1 class="mb-0">Les thèmes développés par PAN Africa </h1>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="service-item">
+                            <img src="{% static 'img/agroecoly.png' %}"  class="img-fluid w-100" alt="Image">
+                            <div class="service-link">
+                                <a href="#" class="h4 mb-0">Agroécologie</a>                                
+                            </div>
+                        </div>
+                        <p class="my-4">L'agroécologie intègre des principes écologiques dans l'agriculture afin de créer des systèmes alimentaires durables et résistants. Elle met l'accent sur la biodiversité, la santé des sols et la lutte naturelle contre les parasites afin de réduire la dépendance à l'égard des intrants synthétiques.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="service-item">
+                            <img src="{% static 'img/hight_pesicides.png' %}" class="img-fluid w-100" alt="Image">
+                            <div class="service-link">
+                                <a href="#" class="h4 mb-0"> Pesticides hautement dangereux </a>
+                            </div>
+                        </div>
+                        <p class="my-4">Les pesticides les plus dangereux sont des produits chimiques toxiques utilisés dans l'agriculture pour tuer les parasites, mais ils présentent de graves risques pour la santé humaine et l'environnement. ...
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="service-item">
+                            <img src=" {% static 'img/Environmentally.png' %}" class="img-fluid w-100" alt="Image">
+                            <div class="service-link">
+                                <a href="#" class="h4 mb-0">Une gestion des produits chimiques et déchets</a>
+                            </div>
+                        </div>
+                        <p class="my-4">Réduire, réutiliser, recycler : Donner la priorité à la réduction de la production de déchets, à la réutilisation des matériaux et au recyclage afin de préserver les ressources et de réduire la dépendance à l'égard des sites d'enfouissement : S'assurer que les déchets dangereux et non recyclables ...
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="service-item">
+                            <img src="{% static 'img/Communication_and_awareness-.png' %}" class="img-fluid w-100" alt="Image">
+                            <div class="service-link">
+                                <a href="#" class="h4 mb-0">Information et sensibilisation  sur les questions environnementales</a>
+                            </div>
+                        </div>
+                        <p class="my-4">Réduire, réutiliser, recycler : Donner la priorité à la réduction de la production de déchets, à la réutilisation des matériaux et au recyclage afin de préserver les ressources et de réduire la dépendance à l'égard des décharges. Éliminer en toute sécurité : Veiller à ce que les déchets dangereux et non recyclables ...
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-4">
+                        <div class="service-item">
+                            <img src="{% static 'img/plaidoyer.png' %}" class="img-fluid w-100" alt="Image">
+                            <div class="service-link">
+                                <a href="#" class="h4 mb-0"> Plaidoyer et lobbying</a>
+                            </div>
+                        </div>
+                        <p class="my-4">Orienté vers un but précis : Le plaidoyer consiste à soutenir activement une cause, une politique ou un groupe afin de susciter un changement positif. Amplifier les voix : Il permet aux communautés marginalisées ou sous-représentées de se prendre en charge en sensibilisant ...
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <!-- Services End -->
+         <!-- Donation Start -->
+         <div class="container-fluid donation py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Objectifs de Pan Africa</h5>
+                    <h1 class="mb-0">Réduction de l'utilisation nocive des pesticides</h1>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3">
+                        <div class="donation-item">
+                            <img src="{% static 'img/donation-1.jpg' %}" class="img-fluid w-100" alt="Image">
+                            <div class="donation-content d-flex flex-column">
+                                <h5 class="text-uppercase text-primary mb-4">Élimination collective</h5>
+                                <p class="text-white mb-4">Au moins 50 pays éliminent collectivement 100 pesticides dangereux, dont le chlorpyrifos, d'ici à 2029, avec des pays à faible revenu et des pays à revenu intermédiaire ...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="donation-item">
+                            <img src="{% static 'img/agroecolo.jpg' %}" class="img-fluid w-100" alt="Image">
+                            <div class="donation-content d-flex flex-column">
+                                <h5 class="text-uppercase text-primary mb-4">Agroécologie comme alternative</h5>
+                                <p class="text-white mb-4" >75 % des pays incluent l'agroécologie dans leurs plans d'action nationaux (CDB) et leurs CDN et PAN (CCNUCC) d'ici 2025.</p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="donation-item">
+                            <img src="{% static 'img/donation-3.jpg' %}" class="img-fluid w-100" alt="Image">
+                            <div class="donation-content d-flex flex-column">
+                                <h5 class="text-uppercase text-primary mb-4">Alliance globale pour l'élimination des pesticides hautement dangereux</h5>
+                                <p class="text-white mb-4">Une alliance HHP forte, bien financée et active, avec un plan de travail adéquat et des objectifs clairs, soutient le PAN dans la mise en œuvre des mesures suivantes...</p>
+                              
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="donation-item">
+                            <img src="{% static 'img/interdit_exp.jpg' %}" class="img-fluid w-100" alt="Image">
+                            <div class="donation-content d-flex flex-column">
+                                <h5 class="text-uppercase text-primary mb-4">Interdiction d'importation et d'exportation réduire l'exposition au persticides</h5>
+                                <p class="text-white mb-4">Jusqu'à 10 pays ont légalement interdit l'exportation ou l'importation de pesticides interdits.</p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="donation-item">
+                            <img src="{% static 'img/presence_forte.jpg' %}" class="img-fluid w-100" alt="Image">
+                            <div class="donation-content d-flex flex-column">
+                                <h5 class="text-uppercase text-primary mb-4">Une présence forte dans le débat sur le climat</h5>
+                                <p class="text-white mb-4">PAN établit une forte présence dans le discours sur le climat à l'intérieur et à l'extérieur de la CCNUCC.</p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Donation End -->
+       <!-- projets Start -->
+        <div class="container-fluid blog py-5 mb-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Projets en cours</h5>
+                    <h1 class="mb-0">Derniers projets en cours</h1>
+                </div>
+                <div class="row g-4">
+                    {% for news_projets in projet_list %}
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                            <div class="blog-img">
+                                <img src="{% get_media_prefix %}{{ news_projets.photo }}" class="img-fluid w-100" alt="">
+                                <div class="blog-info">
+                                    <span><i class="fa fa-clock"></i> {{ news_projets.published_date |date:"d M, Y"  }}</span>
+                                    <div class="d-flex">
+                                        <span class="me-3">{{ news_projets.categorie }}  </span>
+                                    </div>
+                                </div>
+                                <div class="search-icon">
+                                    <a href="{% get_media_prefix %}{{ news_projets.photo }}" data-lightbox="Blog-1" class="my-auto"><i class="fas fa-search-plus btn-primary text-white p-3"></i></a>
+                                </div>
+                            </div>
+                            <div class="text-dark border p-4 ">
+                                <h4 class="mb-4">{{ news_projets.titre|safe|truncatewords:15 }}</h4>                              
+                                <div class="d-flex">
+                                    
+                                   
+                                </div>
+                             
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="{% url 'news:projet_detail' news_projets.pk %}">Plus d'infos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                           
+                           
+                        </div>
+                    </div> -->
+                    {% endfor %}
+                    <div class="text-center mt-5 pt-4">
+            <a href="{% url 'news:projets_et_programmes' %}" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow align-items-right d-inline-flex">
+                <i class="fas fa-newspaper me-2"></i>
+                Tous les projets
+                <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+            
+       <!-- projets End -->  
+        </div>
+        </div>
+        <!-- Blog End -->
+         <!-- Blog Start -->
+         <div class="container-fluid blog py-5 mb-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Infos de Pan africa</h5>
+                    <h1 class="mb-0">Actualités</h1>
+                </div>
+                <div class="row g-4">
+                    {% for news_News in nouvelles %}
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                            <div class="blog-img">
+                                <img src="{% get_media_prefix %}{{ news_News.image }}" class="img-fluid w-100" alt="">
+                                <div class="blog-info">
+                                    <span><i class="fa fa-clock"></i> {{ news_News.published_date |date:"d M, Y"  }}</span>
+                                    <div class="d-flex">
+                                        <span class="me-3">{{ news_News.categorie }}  </span>
+                                    </div>
+                                </div>
+                                <div class="search-icon">
+                                    <a href="{% get_media_prefix %}{{ news_News.image }}" data-lightbox="Blog-1" class="my-auto"><i class="fas fa-search-plus btn-primary text-white p-3"></i></a>
+                                </div>
+                            </div>
+                            <div class="text-dark border p-4 ">
+                                <h4 class="mb-4">{{ news_News.title|safe|truncatewords:15 }}</h4>                              
+                                <div class="d-flex">
+                                    
+                                    <span class="me-3">Auteur : {{ news_News.auteur }} </span>
+                                </div>
+                                <p class="mb-4">{{news_News.title|safe|truncatewords:15  }}</p>
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="{% url 'news:article' news_News.slug %}">Plus d'infos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-lg-6 col-xl-3">
+                        <div class="blog-item">
+                           
+                           
+                        </div>
+                    </div> -->
+                    {% endfor %}
+                    <div class="text-center mt-5 pt-4">
+                        <a href="{% url 'news:actualites' %}" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow align-items-right d-inline-flex">
+                        <i class="fas fa-newspaper me-2"></i>
+                        Lire toute l'actualité 
+                        <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <!-- Blog End -->
+ 
+        <style>
+        /* Styles pour la section blog */
+        .blog-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .blog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .blog-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-img img {
+            transition: transform 0.3s ease;
+        }
+
+        .blog-item:hover .blog-img img {
+            transform: scale(1.05);
+        }
+
+        .blog-info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .blog-info span, 
+        .blog-info .d-flex span {
+            color: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .blog-img:hover .search-icon {
+            opacity: 1;
+        }
+
+        .search-icon a {
+            text-decoration: none;
+        }
+
+        .btn-outline-success {
+            border: 2px solid #28a745;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-success:hover {
+            background: #28a745;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        @media (min-width: 1200px) {
+            .row > .col-xl-3 {
+                flex: 0 0 auto;
+                width: 25%;
+            }
+        }
+        @media (min-width: 1200px) {
+            .row > .col-xl-3 {
+                flex: 0 0 auto;
+                width: 25%;
+            }
+        }
+            
+            .blog-item {
+                margin-bottom: 20px;
+            }
+        
+        </style>
+        <!-- Blog End -->
+        <!-- Counter Start -->
+        <div class="container-fluid counter py-5" style="background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, 0.4)), url(img/volunteers-bg.jpg) center center; background-size: cover;">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Réalisations</h5>
+                    <p class="text-white mb-0">Conformément à la vision globale de notre réseau, nous avons intensifié nos efforts pour contribuer à la lutte contre les pesticides et les produits chimiques dangereux et promouvoir des pratiques agroécologiques saines et durables.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="counter-item text-center border p-5 ">
+                            <i class="fas fa-thumbs-up fa-4x text-white"></i>
+                            <h3 class="text-white my-4">Renforcement des capacités </h3>
+
+                        </div>
+        
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="counter-item text-center border p-5">
+                            <i class="fas fa-file-invoice-dollar fa-4x text-white"></i>
+                            <h3 class="text-white my-4">Pollution - Risques - Santé</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="counter-item text-center border p-5">
+                            <i class="fas fa-user fa-4x text-white"></i>
+                            <h3 class="text-white my-4">Zéro plomb une vie durable </h3>
+                            
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                        <div class="counter-item text-center border p-5">
+                            <i class="fas fa-heart fa-4x text-white"></i>
+                            <h3 class="text-white my-4">Soins dentaires sûrs</h3>
+                           
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#">Rejoignez-nous</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Counter End -->
+
+
+        <!-- Causes Start -->
+        <div class="container-fluid causes py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Galérie photo</h5>
+                </div>
+                <div class="row g-4">
+                    {% for news_Galery in galerie_photos %}
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{{ news_Galery.photo.url }}" class="img-fluid w-100" alt="Image">
+                                <div class="causes-link pb-2 px-3">
+                                    <small class="text-white"><i class="fas fa-chart-bar text-primary me-2"></i>{{ news_Galery.date_activite }}</small>
+                                    <small class="text-white"><i class="fa fa-thumbs-up text-primary me-2"></i>{{ news_Galery.raised }}</small>
+                                </div>
+                                
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                            <div class="causes-content p-4">
+                                <h4 class="mb-3">{{ news_Galery.titre }}</h4>
+                                <p class="mb-4">{{ news_Galery.description }}</p>
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="{% url 'news:galerie' %}">Lire plus</a>
+                            </div>
+                        </div>
+                    </div> 
+                    {% endfor %}
+                      <div class="text-center mt-5 pt-4">
+                        <a href="{% url 'news:galerie' %}" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow align-items-right d-inline-flex">
+                        <i class="fas fa-newspaper me-2"></i>
+                        Lire toute la galerie 
+                        <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src=" {% static 'img/causes-3.jpg' %}" class="img-fluid w-100" alt="Image">
+                                <div class="causes-link pb-2 px-3">
+                                    <small class="text-white"><i class="fas fa-chart-bar text-primary me-2"></i>Goal: $3600</small>
+                                    <small class="text-white"><i class="fa fa-thumbs-up text-primary me-2"></i>Raised: $4000</small>
+                                </div>
+                                <div class="causes-dination p-2">
+                                    <a class="btn-hover-bg btn btn-success text-white py-2 px-3" href="#">Donate Now</a>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                            <div class="causes-content p-4">
+                                <h4 class="mb-3">Building clean-water system for rural poor.</h4>
+                                <p class="mb-4">Help today because tomorrow you may be the one who needs more helping!</p>
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#">Read More</a>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/causes-1.jpg' %}" class="img-fluid w-100" alt="Image">
+                                <div class="causes-link pb-2 px-3">
+                                    <small class="text-white"><i class="fas fa-chart-bar text-primary me-2"></i>Goal: $3600</small>
+                                    <small class="text-white"><i class="fa fa-thumbs-up text-primary me-2"></i>Raised: $4000</small>
+                                </div>
+                                <div class="causes-dination p-2">
+                                    <a class="btn-hover-bg btn btn-success text-white py-2 px-3" href="#">Donate Now</a>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                                    <span>95%</span>
+                                </div>
+                            </div>
+                            <div class="causes-content p-4">
+                                <h4 class="mb-3">First environments activity of this summer.</h4>
+                                <p class="mb-4">Help today because tomorrow you may be the one who needs more helping!</p>
+                                <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#">Read More</a>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+       <!--  Causes End -->
+
+
+        <!-- Events Start -->
+        <div class="container-fluid event py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Partenaires</h5>
+                    <h1 class="mb-0">Nos principaux partenaires </h1>
+                </div>
+                <div class="event-carousel owl-carousel">
+                    <div class="event-item">
+                        <img src="{% static 'img/GLOBAL_GREENGRANTS_FUND.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>États-Unis</span>
+                                
+                            </div>
+                            <h4 class="mb-4">GLOBAL GREENGRANTS FUND</h4>
+                            <p class="mb-4">Une Terre durable est un droit de l'homme. Les menaces qui pèsent sur l'environnement, telles que le changement climatique, figurent également parmi les questions sociales les plus pressantes de notre époque.  Pour protéger l'environnement, nous investissons dans les personnes qui se nourrissent de la terre, qui boivent l'eau et qui veulent une vie meilleure pour leurs enfants et les générations à venir....</p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://www.greengrants.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/GEF.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i> États-Unis</span>
+                            </div>
+                            <h4 class="mb-4">THE GLOBAL ENVIRONMENT</h4>
+                            <p class="mb-4">Le Fonds pour l'environnement mondial (FEM) regroupe plusieurs fonds multilatéraux qui collaborent pour relever de manière intégrée les défis les plus pressants de la planète. Ses financements aident les pays en développement à relever des défis complexes et à atteindre les objectifs internationaux en matière d'environnement. Au cours des trois dernières décennies, le FEM ... </p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://www.unep.org/geo/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/Marisla.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>États-Unis</span>
+                            </div>
+                            <h4 class="mb-4">MARISLA FOUNDATION</h4>
+                            <p class="mb-4">La Fondation Marisla fonctionne avec trois directeurs de programme à temps plein et un administrateur adjoint à mi-temps. Sur les centaines de propositions reçues chaque année, seul un petit nombre est financé, et nous finançons actuellement peu de nouveaux bénéficiaires alors que nous ajustons le financement annuel total à un niveau viable...<br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://online.foundationsource.com/ws/index.jsp?site=marisla" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_uk.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Royaume-Uni</span>
+                            </div>
+                            <h4 class="mb-4">PAN UK</h4>
+                            <p class="mb-4">Nous sommes la seule organisation caritative britannique qui se consacre exclusivement à la lutte contre les problèmes causés par les pesticides et à la promotion d'alternatives sûres et durables dans l'agriculture, les zones urbaines, les maisons et les jardins. Nous travaillons sans relâche pour faire pression sur les gouvernements, les régulateurs, les décideurs politiques, l'industrie et les détaillants afin de réduire l'impact ... 
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://www.pan-uk.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/SGP.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Sénégal</span>                            
+                            </div>
+                            <h4 class="mb-4">GEF SGP</h4>
+                            <p class="mb-4">Le Programme de MicroFinancement du Fonds pour l’Environnement Mondial (PMF/FEM), administré par le PNUD pour le compte du Bureau des Nations Unies pour les Services d’Appui aux Projets (UNOPS), a pour mission de soutenir les actions communautaires initiées par les populations locales en vue de contribuer à dans la lutte contre la dégradation de l’Environnement ...<br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://sgpsenegal.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/unep.jpg' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>États-Unis</span>
+                            </div>
+                            <h4 class="mb-4">UNEP</h4>
+                            <p class="mb-4">Le Programme des Nations Unies pour l'environnement (PNUE) est chargé de coordonner les réponses aux questions environnementales au sein du système des Nations Unies, Il a été créé par Maurice Strong, son premier directeur, après la Conférence des Nations Unies sur l'environnement humain qui s'est tenue à Stockholm en juin 1972. Son mandat consiste à assurer le leadership, à fournir des données scientifiques et à élaborer des solutions sur un large éventail de questions.</p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://www.unep.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/PAN_INTER.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>États-Unis</span>
+                            </div>
+                            <h4 class="mb-4">PAN INTERNATIONAL</h4>
+                            <p class="mb-4">Pesticide Action Network (PAN) est un réseau de plus de 600 organisations non gouvernementales, institutions et individus de plus de 90 pays qui travaillent à la promotion et à l'adoption d'alternatives et de pratiques agricoles écologiquement saines et durables à l'utilisation de pesticides nocifs pour l'homme. PAN a été fondé en 1982 ....<br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://pan-international.org/north-america/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_inter.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>États-Unis</span>
+                            </div>
+                            <h4 class="mb-4">PAN NORTH AMERICA</h4>
+                            <p class="mb-4">PAN NORTH AMERICAutilise la science de base, la communication stratégique et l'organisation de coalitions pour renforcer le pouvoir des communautés à travers les États-Unis et le monde afin de faire face aux méfaits de l'agriculture industrielle et de trouver des solutions. Nous sommes l'un des cinq centres régionaux qui coopèrent pour transformer les systèmes d'alimentation et d'agriculture à travers le monde...</p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://www.panna.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_germany.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Allemagne</span>
+                            </div>
+                            <h4 class="mb-4">PAN GERMANY</h4>
+                            <p class="mb-4">PAN Germany a été créé pour améliorer la coordination des activités existantes, pour élargir l'engagement contre l'utilisation abusive des pesticides et pour renforcer la compétence des experts critiques. PAN Germany travaille sur différents domaines liés à l'utilisation des pesticides, y compris les résidus de pesticides dans les aliments, la famine dans le monde...<br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://pan-germany.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_asia_pacific.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Asie-Pacifique</span>
+                            </div>
+                            <h4 class="mb-4">PAN ASIA PACIFIC</h4>
+                            <p class="mb-4">PAN Asia Pacific (PANAP) est l'un des cinq centres régionaux de Pesticide Action Network, un réseau mondial qui se consacre à l'élimination des dommages causés à l'homme et à l'environnement par l'utilisation de pesticides et à la promotion d'une agriculture écologique fondée sur la biodiversité. La vision de PANAP est celle d'une société véritablement démocratique, égalitaire...<br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="https://panap.net/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_europe.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Allemagne</span>
+                            </div>
+                            <h4 class="mb-4">PAN EUROPE</h4>
+                            <p class="mb-4">Nous sommes une organisation à vocation scientifique composée de toxicologues, de juristes et de militants très motivés. Nos analyses, nos rapports et nos actions en justice influencent les politiques de l'UE et contribuent à la protection de la santé et de la biodiversité. Avec nos membres dans tous les pays de l'UE, nous nous efforçons d'éliminer la dépendance à l'égard des pesticides et de promouvoir la protection de la santé ...</p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="http://www.pan-europe.info" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <img src="{% static 'img/pan_rap_al.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Amerique latine</span>
+                            </div>
+                            <h4 class="mb-4">PAN LATIN AMERICA</h4>
+                            <p class="mb-4">Le Réseau d'action contre les pesticides et ses alternatives pour l'Amérique latine (RAP-AL), fondé en juin 1983, est un réseau d'organisations, d'institutions, d'associations et d'individus qui s'opposent à l'utilisation massive et indiscriminée des pesticides et qui formulent des propositions visant à réduire et à éliminer leur utilisation...<br><br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="http://www.rap-al.org/" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                     <div class="event-item">
+                        <img src="{% static 'img/GFC_blue_logo.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Amerique latine</span>
+                            </div>
+                            <h4 class="mb-4">GFC</h4>
+                            <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. <br><br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                     <div class="event-item">
+                        <img src="{% static 'img/crcbs_logo.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Amerique latine</span>
+                            </div>
+                            <h4 class="mb-4">CRCBS</h4>
+                            <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets.<br><br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                     <div class="event-item">
+                        <img src="{% static 'img/CPSP-logo.png' %}" class="img-fluid w-100" alt="Image">
+                        <div class="event-content p-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-body"><i class="fas fa-map-marker-alt me-2"></i>Amerique latine</span>
+                            </div>
+                            <h4 class="mb-4">CPSP</h4>
+                            <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets.<br><br><br></p>
+                            <a class="btn-hover-bg btn btn-success text-white py-2 px-4" href="#" target="_blank">Plus d'infos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Events End -->
+
+        <!-- Gallery Start -->
+        <div class="container-fluid gallery py-5 px-0">
+            <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                <h5 class="text-uppercase text-success">Notre activité</h5>
+                <h1 class="mb-4">Nous prenons en compte le bien-être de l'environnement</h1>
+                <p class="mb-0">PAN Africa tient à remercier ses partenaires au niveau national, à savoir le Ministère de l'Environnement et de la Transition écologique, le Ministère de la Santé, le Ministère de l'Agriculture, le GEF Small Grant, etc. </p>
+            </div>
+            <div class="row g-0">
+                <div class="col-lg-4">
+                    <div class="gallery-item">
+                        <img src="{% static 'img/gallery-2.jpg' %}" class="img-fluid w-100" alt="">
+                        <div class="search-icon">
+                            <a href="{% static 'img/gallery-2.jpg' %}" data-lightbox="gallery-2" class="my-auto"><i class="fas fa-search-plus btn-hover-color bg-white text-primary p-3"></i></a>
+                        </div>
+                        <div class="gallery-content">
+                            <div class="gallery-inner pb-5">
+                                <a href="#" class="h4 text-white">Setal Sum Reewmi journée de la gendarmerie</a>
+                                <a href="#" class="text-white"><p class="mb-0">Environnement </p></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'img/gallery-3.jpg' %}" class="img-fluid w-100" alt="">
+                        <div class="search-icon">
+                            <a href="{% static 'img/gallery-3.jpg' %}" data-lightbox="gallery-3" class="my-auto"><i class="fas fa-search-plus btn-hover-color bg-white text-primary p-3"></i></a>
+                        </div>
+                        <div class="gallery-content">
+                            <div class="gallery-inner pb-5">
+                                <a href="#" class="h4 text-white">RALSEN</a>
+                                <a href="#" class="text-white"><p class="mb-0">Environnement</p></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="gallery-item">
+                        <img src="{% static 'img/gallery-1.jpg' %}" class="img-fluid w-100" alt="">
+                        <div class="search-icon">
+                            <a href="{% static 'img/gallery-1.jpg' %}" data-lightbox="gallery-1" class="my-auto"><i class="fas fa-search-plus btn-hover-color bg-white text-primary p-3"></i></a>
+                        </div>
+                        <div class="gallery-content">
+                            <div class="gallery-inner pb-5">
+                                <a href="#" class="h4 text-white">Formation</a>
+                                <a href="#" class="text-white"><p class="mb-0">Atelier</p></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="gallery-item">
+                        <img src="{% static 'img/gallery-4.jpg' %}" class="img-fluid w-100" alt="">
+                        <div class="search-icon">
+                            <a href="{% static 'img/gallery-4.jpg' %}" data-lightbox="gallery-4" class="my-auto"><i class="fas fa-search-plus btn-hover-color bg-white text-primary p-3"></i></a>
+                        </div>
+                        <div class="gallery-content">
+                            <div class="gallery-inner pb-5">
+                                <a href="#" class="h4 text-white">Visite à Mbeubess avec la Banque mondiale</a>
+                                <a href="#" class="text-white"><p class="mb-0">Environnement</p></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="{% static 'img/gallery-5.jpg' %}" class="img-fluid w-100" alt="">
+                        <div class="search-icon">
+                            <a href="{% static 'img/gallery-5.jpg' %}" data-lightbox="gallery-5" class="my-auto"><i class="fas fa-search-plus btn-hover-color bg-white text-primary p-3"></i></a>
+                        </div>
+                        <div class="gallery-content">
+                            <div class="gallery-inner pb-5">
+                                <a href="#" class="h4 text-white">Validation du rapport APS</a>
+                                <a href="#" class="text-white"><p class="mb-0">Atelier</p></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Gallery End -->
+
+
+        <!-- Volunteers Start -->
+        <div class="container-fluid volunteer py-5 mt-5">
+            <div class="text-center mx-auto mb-5" style="max-width: 1000px;">
+                <h5 class="text-uppercase text-success">contact</h5>
+                <h1 class="mb-0">Geolocalisation </h1>
+            </div>
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-12">
+                   <iframe width="1200" height="450" src="https://www.openstreetmap.org/export/embed.html?bbox=-17.494418621063236%2C14.728204466310242%2C-17.49073058366776%2C14.731441852762432&amp;layer=mapnik&amp;marker=14.729823165547655%2C-17.492574602365494" style="border: 1px solid black"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Volunteers End -->
+
+        <script>
+        $(document).ready(function(){
+            // Initialiser le carousel des partenaires
+            $('.event-carousel').owlCarousel({
+                loop: true,
+                margin: 30,
+                nav: true,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    768: {
+                        items: 2
+                    },
+                    992: {
+                        items: 3
+                    },
+                    1200: {
+                        items: 4
+                    }
+                },
+                navText: [
+                    '<i class="fas fa-chevron-left"></i>',
+                    '<i class="fas fa-chevron-right"></i>'
+                ]
+            });
+        });
+        </script>
+         <script>
+        // À placer après le chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    // Forcer la hauteur du carousel
+    var carousel = document.getElementById('carouselId');
+    if (carousel) {
+        var header = carousel.closest('.carousel-header');
+        if (header) {
+            header.style.height = '600px';
+        }
+    }
+    
+    // Réinitialiser le carousel
+    var myCarousel = new bootstrap.Carousel(carousel, {
+        interval: 5000,
+        wrap: true
+    });
+});
+ </script>
+    </body>
+{% endblock %}
+    {% include 'fr/footer.html' %} 
+
+</html>

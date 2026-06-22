@@ -1,0 +1,195 @@
+<!-- Section Newsletter / Inscription -->
+<div class="container-fluid newsletter py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h3 class="text-white mb-3">Inscrivez-vous à notre newsletter</h3>
+                <p class="text-white mb-4">Recevez nos actualités et publications directement dans votre boîte mail</p>
+                
+                <!-- Formulaire d'inscription -->
+                <form id="newsletterForm" class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                    {% csrf_token %}
+                    <div class="position-relative w-100" style="max-width: 400px;">
+                        <input type="email" 
+                               id="newsletterEmail" 
+                               class="form-control form-control-lg" 
+                               placeholder="Votre adresse email" 
+                               required
+                               style="border-radius: 30px;">
+                        <div class="invalid-feedback" id="emailError" style="position: absolute; left: 0; top: 100%;">
+                            Veuillez entrer une adresse email valide
+                        </div>
+                    </div>
+                    <button type="submit" 
+                            id="subscribeBtn" 
+                            class="btn btn-success btn-lg px-5"
+                            style="border-radius: 30px;">
+                        S'inscrire
+                    </button>
+                </form>
+                
+                <!-- Message de réponse -->
+                <div id="responseMessage" class="mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript pour l'inscription -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('newsletterForm');
+    const emailInput = document.getElementById('newsletterEmail');
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const responseMessage = document.getElementById('responseMessage');
+    
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Réinitialiser les messages
+        responseMessage.style.display = 'none';
+        responseMessage.className = 'mt-3';
+        emailInput.classList.remove('is-invalid');
+        
+        // Valider l'email
+        const email = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!email) {
+            showError('Veuillez entrer votre adresse email');
+            return;
+        }
+        
+        if (!emailRegex.test(email)) {
+            showError('Veuillez entrer une adresse email valide (ex: nom@domaine.com)');
+            return;
+        }
+        
+        // Désactiver le bouton pendant l'envoi
+        subscribeBtn.disabled = true;
+        subscribeBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Inscription en cours...';
+        
+        try {
+            // Envoyer la requête au serveur
+            const response = await fetch("{% url 'news:subscribe_mailchimp' %}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({ email: email })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Succès
+                responseMessage.innerHTML = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i> ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                responseMessage.style.display = 'block';
+                emailInput.value = ''; // Vider le champ
+            } else {
+                // Erreur
+                responseMessage.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i> ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                responseMessage.style.display = 'block';
+            }
+        } catch (error) {
+            console.error('Erreur:', error);
+            responseMessage.innerHTML = `
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i> Une erreur est survenue. Veuillez réessayer.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            responseMessage.style.display = 'block';
+        } finally {
+            // Réactiver le bouton
+            subscribeBtn.disabled = false;
+            subscribeBtn.innerHTML = "S'inscrire";
+            
+            // Masquer le message après 5 secondes
+            setTimeout(() => {
+                if (responseMessage.style.display === 'block') {
+                    responseMessage.style.display = 'none';
+                }
+            }, 5000);
+        }
+    });
+    
+    function showError(message) {
+        emailInput.classList.add('is-invalid');
+        const errorDiv = document.getElementById('emailError');
+        errorDiv.textContent = message;
+    }
+    
+    // Fonction pour obtenir le cookie CSRF
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    // Validation en temps réel
+    emailInput.addEventListener('input', function() {
+        if (emailInput.classList.contains('is-invalid')) {
+            emailInput.classList.remove('is-invalid');
+        }
+    });
+});
+</script>
+
+<style>
+.newsletter {
+    background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    transform: rotate(45deg);
+}
+
+.newsletter .container {
+    position: relative;
+    z-index: 1;
+}
+
+#newsletterForm input:focus {
+    box-shadow: none;
+    border-color: #fff;
+}
+
+.btn-success {
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+</style>

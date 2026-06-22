@@ -1,0 +1,92 @@
+{% include 'en/header_en.html' %} 
+{% load static %}
+{% load i18n %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h3 class="text-white display-3 mb-4">Environmental series</h1>
+                <p class="fs-5 text-white mb-4">Feeding the world without poisoning it, healthy agriculture for healthy food</p>
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'news:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Publications</a></li>
+                    <li class="breadcrumb-item active text-white">Environmental series</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- Volunteers Start -->
+        <div class="container-fluid causes py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+                    <h5 class="text-uppercase text-success">Environmental series</h5>                  
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie1-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                               
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie2-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie3-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie4-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div class ="container py-5">
+                <div class="row g-4">
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie5-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Serie6-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-3">
+                        <div class="causes-item">
+                            <div class="causes-img">
+                                <img src="{% static 'img/Album_BD-1-400x530.jpg' %}" class="img-fluid w-100" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                   
+
+                </div>          
+                </div> 
+            </div>
+           
+        </div>
+        <!-- Volunteers End -->
+
+        <!-- Footer Start -->
+    </body>
+    {% include 'en/footer.html' %} 
+</html> 
